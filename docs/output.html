@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Source to HTML</title>
+    <style>
+        body { background-color: #000000; color: #E6EDF3; margin: 0; padding: 20px; }
+        pre { font-family: Consolas, "Courier New", monospace; font-size: 16px; line-height: 1.6; tab-size: 4; white-space: pre; overflow-x: auto; }
+        .keyword { color: #FF4081; }
+        .identifier { color: #FFFFFF; }
+        .number { color: #00E5FF; }
+        .string { color: #39FF14; }
+        .character { color: #FF9100; }
+        .comment { color: #78909C; }
+        .preprocessor { color: #FFFF00; }
+        .operator { color: #E040FB; }
+        .symbol { color: #FFEA00; }
+        .function { color: #00BFFF; }
+        .line-number { color: #666666; display: inline-block; min-width: 4ch; margin-right: 20px; text-align: right; user-select: none; }
+    </style>
+</head>
+<body>
+    <pre><span class="line-number">1</span><span class="comment">/*</span>
+<span class="line-number">2</span><span class="comment"> * Student Grade Calculator</span>
+<span class="line-number">3</span><span class="comment"> * Demonstration for the Source to HTML Converter</span>
+<span class="line-number">4</span><span class="comment"> */</span>
+<span class="line-number">5</span>
+<span class="line-number">6</span><span class="preprocessor">#include &lt;stdio.h&gt;</span>
+<span class="line-number">7</span>
+<span class="line-number">8</span><span class="preprocessor">#define SUBJECTS 3</span>
+<span class="line-number">9</span><span class="preprocessor">#define PASS_MARK 40</span>
+<span class="line-number">10</span><span class="preprocessor">#define STUDENT_ID 0x101</span>
+<span class="line-number">11</span>
+<span class="line-number">12</span><span class="keyword">typedef</span> <span class="keyword">struct</span>
+<span class="line-number">13</span><span class="symbol">{</span>
+<span class="line-number">14</span>    <span class="keyword">char</span> <span class="identifier">name</span><span class="symbol">[</span><span class="number">32</span><span class="symbol">]</span><span class="symbol">;</span>
+<span class="line-number">15</span>    <span class="keyword">int</span> <span class="identifier">marks</span><span class="symbol">[</span><span class="identifier">SUBJECTS</span><span class="symbol">]</span><span class="symbol">;</span>
+<span class="line-number">16</span>    <span class="keyword">float</span> <span class="identifier">average</span><span class="symbol">;</span>
+<span class="line-number">17</span>    <span class="keyword">char</span> <span class="identifier">grade</span><span class="symbol">;</span>
+<span class="line-number">18</span><span class="symbol">}</span> <span class="identifier">Student</span><span class="symbol">;</span>
+<span class="line-number">19</span>
+<span class="line-number">20</span><span class="comment">// Calculate the average marks of a student</span>
+<span class="line-number">21</span><span class="keyword">float</span> <span class="function">calculate_average</span><span class="symbol">(</span><span class="keyword">const</span> <span class="identifier">Student</span> <span class="operator">*</span><span class="identifier">student</span><span class="symbol">)</span>
+<span class="line-number">22</span><span class="symbol">{</span>
+<span class="line-number">23</span>    <span class="keyword">int</span> <span class="identifier">total</span> <span class="operator">=</span> <span class="number">0</span><span class="symbol">;</span>
+<span class="line-number">24</span>
+<span class="line-number">25</span>    <span class="keyword">for</span> <span class="symbol">(</span><span class="keyword">int</span> <span class="identifier">i</span> <span class="operator">=</span> <span class="number">0</span><span class="symbol">;</span> <span class="identifier">i</span> <span class="operator">&lt;</span> <span class="identifier">SUBJECTS</span><span class="symbol">;</span> <span class="identifier">i</span><span class="operator">++</span><span class="symbol">)</span>
+<span class="line-number">26</span>    <span class="symbol">{</span>
+<span class="line-number">27</span>        <span class="identifier">total</span> <span class="operator">+=</span> <span class="identifier">student</span><span class="operator">-&gt;</span><span class="identifier">marks</span><span class="symbol">[</span><span class="identifier">i</span><span class="symbol">]</span><span class="symbol">;</span>
+<span class="line-number">28</span>    <span class="symbol">}</span>
+<span class="line-number">29</span>
+<span class="line-number">30</span>    <span class="keyword">return</span> <span class="symbol">(</span><span class="keyword">float</span><span class="symbol">)</span><span class="identifier">total</span> <span class="operator">/</span> <span class="identifier">SUBJECTS</span><span class="symbol">;</span>
+<span class="line-number">31</span><span class="symbol">}</span>
+<span class="line-number">32</span>
+<span class="line-number">33</span><span class="comment">// Assign a grade based on the average</span>
+<span class="line-number">34</span><span class="keyword">char</span> <span class="function">calculate_grade</span><span class="symbol">(</span><span class="keyword">float</span> <span class="identifier">average</span><span class="symbol">)</span>
+<span class="line-number">35</span><span class="symbol">{</span>
+<span class="line-number">36</span>    <span class="keyword">if</span> <span class="symbol">(</span><span class="identifier">average</span> <span class="operator">&gt;=</span> <span class="number">90.0</span><span class="symbol">)</span>
+<span class="line-number">37</span>        <span class="keyword">return</span> <span class="character">&#39;A&#39;</span><span class="symbol">;</span>
+<span class="line-number">38</span>    <span class="keyword">else</span> <span class="keyword">if</span> <span class="symbol">(</span><span class="identifier">average</span> <span class="operator">&gt;=</span> <span class="number">75.0</span><span class="symbol">)</span>
+<span class="line-number">39</span>        <span class="keyword">return</span> <span class="character">&#39;B&#39;</span><span class="symbol">;</span>
+<span class="line-number">40</span>    <span class="keyword">else</span> <span class="keyword">if</span> <span class="symbol">(</span><span class="identifier">average</span> <span class="operator">&gt;=</span> <span class="number">60.0</span><span class="symbol">)</span>
+<span class="line-number">41</span>        <span class="keyword">return</span> <span class="character">&#39;C&#39;</span><span class="symbol">;</span>
+<span class="line-number">42</span>    <span class="keyword">else</span> <span class="keyword">if</span> <span class="symbol">(</span><span class="identifier">average</span> <span class="operator">&gt;=</span> <span class="identifier">PASS_MARK</span><span class="symbol">)</span>
+<span class="line-number">43</span>        <span class="keyword">return</span> <span class="character">&#39;D&#39;</span><span class="symbol">;</span>
+<span class="line-number">44</span>    <span class="keyword">else</span>
+<span class="line-number">45</span>        <span class="keyword">return</span> <span class="character">&#39;F&#39;</span><span class="symbol">;</span>
+<span class="line-number">46</span><span class="symbol">}</span>
+<span class="line-number">47</span>
+<span class="line-number">48</span><span class="keyword">int</span> <span class="function">main</span><span class="symbol">(</span><span class="keyword">void</span><span class="symbol">)</span>
+<span class="line-number">49</span><span class="symbol">{</span>
+<span class="line-number">50</span>    <span class="identifier">Student</span> <span class="identifier">student</span> <span class="operator">=</span> <span class="symbol">{</span><span class="string">&quot;Alex&quot;</span><span class="symbol">,</span> <span class="symbol">{</span><span class="number">85</span><span class="symbol">,</span> <span class="number">92</span><span class="symbol">,</span> <span class="number">78</span><span class="symbol">}</span><span class="symbol">,</span> <span class="number">0.0</span><span class="symbol">,</span> <span class="character">&#39;F&#39;</span><span class="symbol">}</span><span class="symbol">;</span>
+<span class="line-number">51</span>    <span class="keyword">const</span> <span class="keyword">float</span> <span class="identifier">bonus</span> <span class="operator">=</span> <span class="number">.5</span><span class="symbol">;</span>
+<span class="line-number">52</span>    <span class="keyword">int</span> <span class="identifier">passed</span> <span class="operator">=</span> <span class="number">1</span><span class="symbol">;</span>
+<span class="line-number">53</span>
+<span class="line-number">54</span>    <span class="identifier">student</span><span class="operator">.</span><span class="identifier">average</span> <span class="operator">=</span> <span class="function">calculate_average</span><span class="symbol">(</span><span class="operator">&amp;</span><span class="identifier">student</span><span class="symbol">)</span><span class="symbol">;</span>
+<span class="line-number">55</span>    <span class="identifier">student</span><span class="operator">.</span><span class="identifier">average</span> <span class="operator">+=</span> <span class="identifier">bonus</span><span class="symbol">;</span>
+<span class="line-number">56</span>    <span class="identifier">student</span><span class="operator">.</span><span class="identifier">grade</span> <span class="operator">=</span> <span class="function">calculate_grade</span><span class="symbol">(</span><span class="identifier">student</span><span class="operator">.</span><span class="identifier">average</span><span class="symbol">)</span><span class="symbol">;</span>
+<span class="line-number">57</span>
+<span class="line-number">58</span>    <span class="keyword">for</span> <span class="symbol">(</span><span class="keyword">int</span> <span class="identifier">i</span> <span class="operator">=</span> <span class="number">0</span><span class="symbol">;</span> <span class="identifier">i</span> <span class="operator">&lt;</span> <span class="identifier">SUBJECTS</span><span class="symbol">;</span> <span class="identifier">i</span><span class="operator">++</span><span class="symbol">)</span>
+<span class="line-number">59</span>    <span class="symbol">{</span>
+<span class="line-number">60</span>        <span class="keyword">if</span> <span class="symbol">(</span><span class="identifier">student</span><span class="operator">.</span><span class="identifier">marks</span><span class="symbol">[</span><span class="identifier">i</span><span class="symbol">]</span> <span class="operator">&lt;</span> <span class="identifier">PASS_MARK</span><span class="symbol">)</span>
+<span class="line-number">61</span>        <span class="symbol">{</span>
+<span class="line-number">62</span>            <span class="identifier">passed</span> <span class="operator">=</span> <span class="number">0</span><span class="symbol">;</span>
+<span class="line-number">63</span>            <span class="keyword">break</span><span class="symbol">;</span>
+<span class="line-number">64</span>        <span class="symbol">}</span>
+<span class="line-number">65</span>    <span class="symbol">}</span>
+<span class="line-number">66</span>
+<span class="line-number">67</span>    <span class="function">printf</span><span class="symbol">(</span><span class="string">&quot;=== Student Report ===\n&quot;</span><span class="symbol">)</span><span class="symbol">;</span>
+<span class="line-number">68</span>    <span class="function">printf</span><span class="symbol">(</span><span class="string">&quot;ID      : 0x%X\n&quot;</span><span class="symbol">,</span> <span class="identifier">STUDENT_ID</span><span class="symbol">)</span><span class="symbol">;</span>
+<span class="line-number">69</span>    <span class="function">printf</span><span class="symbol">(</span><span class="string">&quot;Name    : %s\n&quot;</span><span class="symbol">,</span> <span class="identifier">student</span><span class="operator">.</span><span class="identifier">name</span><span class="symbol">)</span><span class="symbol">;</span>
+<span class="line-number">70</span>    <span class="function">printf</span><span class="symbol">(</span><span class="string">&quot;Average : %.2f\n&quot;</span><span class="symbol">,</span> <span class="identifier">student</span><span class="operator">.</span><span class="identifier">average</span><span class="symbol">)</span><span class="symbol">;</span>
+<span class="line-number">71</span>    <span class="function">printf</span><span class="symbol">(</span><span class="string">&quot;Grade   : %c\n&quot;</span><span class="symbol">,</span> <span class="identifier">student</span><span class="operator">.</span><span class="identifier">grade</span><span class="symbol">)</span><span class="symbol">;</span>
+<span class="line-number">72</span>
+<span class="line-number">73</span>    <span class="keyword">if</span> <span class="symbol">(</span><span class="identifier">passed</span> <span class="operator">&amp;&amp;</span> <span class="identifier">student</span><span class="operator">.</span><span class="identifier">grade</span> <span class="operator">!=</span> <span class="character">&#39;F&#39;</span><span class="symbol">)</span>
+<span class="line-number">74</span>        <span class="function">printf</span><span class="symbol">(</span><span class="string">&quot;Result  : PASS\n&quot;</span><span class="symbol">)</span><span class="symbol">;</span>
+<span class="line-number">75</span>    <span class="keyword">else</span>
+<span class="line-number">76</span>        <span class="function">printf</span><span class="symbol">(</span><span class="string">&quot;Result  : FAIL\n&quot;</span><span class="symbol">)</span><span class="symbol">;</span>
+<span class="line-number">77</span>
+<span class="line-number">78</span>    <span class="comment">// Verify HTML escaping and literal highlighting</span>
+<span class="line-number">79</span>    <span class="function">printf</span><span class="symbol">(</span><span class="string">&quot;HTML test: &lt;code&gt; &amp; \&quot;quotes\&quot; &lt;/code&gt;\n&quot;</span><span class="symbol">)</span><span class="symbol">;</span>
+<span class="line-number">80</span>    <span class="function">printf</span><span class="symbol">(</span><span class="string">&quot;Literal test: // and /* are not comments here */\n&quot;</span><span class="symbol">)</span><span class="symbol">;</span>
+<span class="line-number">81</span>
+<span class="line-number">82</span>    <span class="keyword">return</span> <span class="number">0</span><span class="symbol">;</span>
+<span class="line-number">83</span><span class="symbol">}</span>
+</pre>
+</body>
+</html>
